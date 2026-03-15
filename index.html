@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Smiles Uganda – Exceptional Dental Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #3DC73D;
+    --green-dark: #2aaa2a;
+    --green-pale: #edfaed;
+    --green-mid: #c8f5c8;
+    --navy: #1A3A5C;
+    --navy-light: #254d7a;
+    --white: #ffffff;
+    --off-white: #f8fcf8;
+    --text: #1A3A5C;
+    --text-light: #4a6a84;
+    --shadow: 0 8px 40px rgba(26,58,92,0.09);
+    --shadow-green: 0 8px 30px rgba(61,199,61,0.18);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "DM Sans", sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 1px 20px rgba(26,58,92,0.07);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw; height: 72px;
+  }
+  .nav-logo img { height: 48px; width: auto; border-radius: 8px; }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 0.9rem;
+    color: var(--navy); text-decoration: none; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    background: var(--green); color: #fff !important;
+    padding: 0.52rem 1.4rem; border-radius: 50px;
+    box-shadow: var(--shadow-green);
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--navy) !important; transform: translateY(-2px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(155deg, #f4fbf4 0%, #eaf5f0 40%, #edf5fb 100%);
+    display: flex; align-items: center;
+    padding: 110px 6vw 70px;
+    position: relative; overflow: hidden;
+  }
+  /* large decorative arc top-right */
+  .hero-arc {
+    position: absolute; top: -180px; right: -180px;
+    width: 560px; height: 560px; border-radius: 50%;
+    border: 80px solid rgba(61,199,61,0.07);
+    pointer-events: none;
+  }
+  .hero-arc2 {
+    position: absolute; bottom: -120px; left: -120px;
+    width: 380px; height: 380px; border-radius: 50%;
+    border: 50px solid rgba(26,58,92,0.04);
+    pointer-events: none;
+  }
+  /* dotted grid */
+  .hero-dots {
+    position: absolute; top: 80px; right: 48%;
+    width: 180px; height: 180px;
+    background-image: radial-gradient(circle, rgba(61,199,61,0.25) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    pointer-events: none; opacity: 0.6;
+  }
+
+  .hero-content { flex: 1; max-width: 600px; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 1.6rem;
+  }
+  .eyebrow-line { width: 36px; height: 2px; background: var(--green); border-radius: 2px; }
+  .eyebrow-text {
+    font-family: "DM Sans", sans-serif; font-weight: 600;
+    font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-dark);
+  }
+  h1 {
+    font-family: "Playfair Display", serif; font-weight: 700;
+    font-size: clamp(2.6rem, 5vw, 3.9rem); line-height: 1.1;
+    color: var(--navy); margin-bottom: 1.4rem;
+  }
+  h1 .accent {
+    color: var(--green); font-style: italic;
+  }
+  h1 .underline-word {
+    position: relative; display: inline-block;
+  }
+  h1 .underline-word::after {
+    content: "";
+    position: absolute; bottom: -4px; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    border-radius: 2px;
+  }
+  .hero-sub {
+    font-size: 1.02rem; color: var(--text-light); line-height: 1.8;
+    margin-bottom: 2.2rem; font-weight: 400; max-width: 480px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: #fff;
+    font-family: "DM Sans", sans-serif; font-weight: 600;
+    font-size: 0.95rem; padding: 0.88rem 2rem; border-radius: 50px;
+    text-decoration: none; box-shadow: var(--shadow-green);
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px; letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(61,199,61,0.28); background: #2aaa2a; }
+  .btn-secondary {
+    background: transparent; color: var(--navy);
+    font-family: "DM Sans", sans-serif; font-weight: 600;
+    font-size: 0.95rem; padding: 0.88rem 2rem; border-radius: 50px;
+    text-decoration: none; border: 2px solid var(--navy);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--navy); color: #fff; transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; gap: 2.4rem; margin-top: 2.8rem; flex-wrap: wrap;
+  }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: "Playfair Display", serif; font-weight: 700;
+    font-size: 2.1rem; color: var(--green); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-light); font-weight: 500; margin-top: 3px; letter-spacing: 0.04em; }
+
+  .hero-visual {
+    flex: 1; display: flex; justify-content: center; align-items: center;
+    z-index: 2; position: relative;
+  }
+  .tooth-wrap {
+    position: relative; width: 320px; height: 360px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tooth-svg {
+    width: 240px; height: 270px;
+    animation: floatTooth 5s ease-in-out infinite;
+    filter: drop-shadow(0 24px 40px rgba(61,199,61,0.22));
+  }
+  @keyframes floatTooth {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+  /* orbital ring */
+  .orbital {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 1.5px dashed rgba(61,199,61,0.28);
+    animation: spinOrbit 18s linear infinite;
+  }
+  @keyframes spinOrbit { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  .orbital-dot {
+    position: absolute; top: -5px; left: 50%;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green); transform: translateX(-50%);
+    box-shadow: 0 0 12px rgba(61,199,61,0.6);
+  }
+  /* small decorative cards */
+  .hero-pill {
+    position: absolute;
+    background: #fff; border-radius: 14px;
+    padding: 0.65rem 1rem;
+    box-shadow: 0 6px 24px rgba(26,58,92,0.12);
+    display: flex; align-items: center; gap: 0.55rem;
+    font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 0.78rem;
+    color: var(--navy); white-space: nowrap;
+  }
+  .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  .pill-tl { top: 12%; left: 0; animation: pillFloat 4s ease-in-out infinite; }
+  .pill-br { bottom: 16%; right: 0; animation: pillFloat 4s ease-in-out infinite 2s; }
+  @keyframes pillFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 96px 6vw; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin-bottom: 0.7rem;
+  }
+  .section-eyebrow .eyebrow-line { width: 28px; height: 2px; background: var(--green); border-radius: 2px; }
+  .section-eyebrow span {
+    font-family: "DM Sans", sans-serif; font-weight: 600;
+    font-size: 0.76rem; letter-spacing: 0.13em; text-transform: uppercase;
+    color: var(--green-dark);
+  }
+  h2 {
+    font-family: "Playfair Display", serif; font-weight: 700;
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem); color: var(--navy);
+    line-height: 1.18; margin-bottom: 1rem;
+  }
+  h2 em { color: var(--green); font-style: italic; }
+  .section-intro { color: var(--text-light); font-size: 0.97rem; max-width: 520px; line-height: 1.8; }
+
+  /* ── WHY US ── */
+  .why { background: var(--off-white); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.6rem; margin-top: 3rem;
+  }
+  .why-card {
+    background: #fff; border-radius: 20px; padding: 2rem 1.7rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .why-card::after {
+    content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), transparent);
+    border-radius: 0 0 20px 20px;
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .why-card:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(26,58,92,0.12); }
+  .why-card:hover::after { opacity: 1; }
+  .why-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+  .why-card h3 {
+    font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.05rem;
+    color: var(--navy); margin-bottom: 0.55rem;
+  }
+  .why-card p { font-size: 0.87rem; color: var(--text-light); line-height: 1.75; }
+
+  /* ── SERVICES ── */
+  .services-header { text-align: center; margin-bottom: 3rem; }
+  .services-header .section-intro { margin: 0 auto; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.7rem;
+  }
+  .service-card {
+    border-radius: 22px; overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+    background: #fff;
+  }
+  .service-card:hover { transform: translateY(-7px); box-shadow: 0 20px 52px rgba(26,58,92,0.13); }
+  .service-img {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .service-img-1 { background: linear-gradient(135deg,#c8f5c8,#e8fae8); }
+  .service-img-2 { background: linear-gradient(135deg,#c8dff5,#ddeefa); }
+  .service-img-3 { background: linear-gradient(135deg,#fde8cc,#fff5ec); }
+  .service-img-4 { background: linear-gradient(135deg,#f5cce8,#fae8f5); }
+  .service-img-5 { background: linear-gradient(135deg,#f5f5c8,#fafae0); }
+  .service-img-6 { background: linear-gradient(135deg,#c8f5f5,#e0fafa); }
+  .service-img::before {
+    content: ""; position: absolute;
+    width: 110px; height: 110px; background: rgba(255,255,255,0.35);
+    border-radius: 50%; top: -18px; right: -18px;
+  }
+  .service-img::after {
+    content: ""; position: absolute;
+    width: 65px; height: 65px; background: rgba(255,255,255,0.25);
+    border-radius: 50%; bottom: -10px; left: -10px;
+  }
+  .service-icon-wrap { z-index: 1; }
+  .service-body { padding: 1.4rem 1.5rem 1.7rem; }
+  .service-body h3 {
+    font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.07rem;
+    color: var(--navy); margin-bottom: 0.5rem;
+  }
+  .service-body p { font-size: 0.86rem; color: var(--text-light); line-height: 1.7; }
+
+  /* ── REVIEWS ── */
+  .happy { background: linear-gradient(135deg, var(--navy) 0%, #1e4570 100%); color: #fff; }
+  .happy .eyebrow-line { background: #7de07d; }
+  .happy .eyebrow-text { color: #7de07d !important; }
+  .happy h2 { color: #fff; }
+  .happy h2 em { color: #7de07d; }
+  .happy .section-intro { color: rgba(255,255,255,0.65); }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.6rem; margin-top: 3rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px; padding: 1.9rem 1.7rem;
+    transition: background 0.25s, transform 0.25s;
+    position: relative;
+  }
+  .review-card::before {
+    content: "C";
+    position: absolute; top: 1rem; right: 1.4rem;
+    font-family: "Playfair Display", serif; font-size: 4rem; line-height: 1;
+    color: rgba(61,199,61,0.18); pointer-events: none;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.11); transform: translateY(-5px); }
+  .review-stars { color: #FFD740; font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 1rem; }
+  .review-text {
+    font-size: 0.92rem; color: rgba(255,255,255,0.86);
+    line-height: 1.75; margin-bottom: 1.3rem;
+    font-family: "DM Sans", sans-serif;
+  }
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+  .reviewer-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--green); display: flex; align-items: center; justify-content: center;
+    font-family: "Playfair Display", serif; font-weight: 700; font-size: 0.95rem; color: #fff;
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 0.9rem; color: #fff; }
+  .reviewer-loc { font-size: 0.73rem; color: rgba(255,255,255,0.45); margin-top: 1px; }
+
+  /* ── ABOUT ── */
+  .about { background: #fff; }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-visual { position: relative; display: flex; justify-content: center; }
+  .about-ring {
+    width: 310px; height: 310px; border-radius: 50%;
+    background: linear-gradient(145deg, #e4f9e4, #c8f0c8);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 24px 60px rgba(61,199,61,0.18);
+    position: relative;
+  }
+  .about-ring-inner {
+    width: 240px; height: 240px; border-radius: 50%;
+    background: linear-gradient(145deg, #f0fbf0, #e4f7e4);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-badge-float {
+    position: absolute; bottom: 0; right: -28px;
+    background: var(--navy); color: #fff; border-radius: 18px;
+    padding: 0.9rem 1.3rem; text-align: center;
+    box-shadow: 0 10px 28px rgba(26,58,92,0.22);
+  }
+  .about-badge-float .num {
+    font-family: "Playfair Display", serif; font-weight: 700;
+    font-size: 1.9rem; color: #7de07d; line-height: 1;
+  }
+  .about-badge-float .lbl { font-size: 0.68rem; color: rgba(255,255,255,0.6); margin-top: 2px; line-height: 1.3; }
+  .about-text p { color: var(--text-light); line-height: 1.85; margin-bottom: 1rem; font-size: 0.94rem; }
+  .about-features { margin-top: 1.8rem; display: flex; flex-direction: column; gap: 1rem; }
+  .about-feature { display: flex; align-items: flex-start; gap: 0.9rem; }
+  .about-feature-icon {
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .about-feature-text strong {
+    font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 0.92rem;
+    color: var(--navy); display: block;
+  }
+  .about-feature-text span { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+  /* ── CTA STRIP ── */
+  .smile-strip {
+    background: var(--green);
+    padding: 52px 6vw;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    flex-wrap: wrap; position: relative; overflow: hidden;
+  }
+  .smile-strip::before {
+    content: ""; position: absolute; top: -80px; right: -80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: rgba(255,255,255,0.08); pointer-events: none;
+  }
+  .smile-strip::after {
+    content: ""; position: absolute; bottom: -60px; left: 20%;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(255,255,255,0.05); pointer-events: none;
+  }
+  .smile-strip-left h2 { color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+  .smile-strip-left p { color: rgba(255,255,255,0.8); margin-top: 0.4rem; font-size: 0.96rem; font-family: "DM Sans", sans-serif; }
+  .btn-white {
+    background: #fff; color: var(--green);
+    font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 0.95rem;
+    padding: 0.92rem 2.1rem; border-radius: 50px; text-decoration: none;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    position: relative; z-index: 1;
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); }
+
+  /* ── CONTACT ── */
+  .contact { background: var(--off-white); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .contact-info p { color: var(--text-light); line-height: 1.8; margin-bottom: 2rem; font-size: 0.94rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 1rem;
+    background: #fff; border-radius: 16px; padding: 1rem 1.2rem;
+    box-shadow: 0 4px 16px rgba(26,58,92,0.06);
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--green-pale); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item-text strong { font-family:"DM Sans",sans-serif; font-weight:600; font-size:0.82rem; color:var(--navy); display:block; letter-spacing:0.03em; text-transform: uppercase; }
+  .contact-item-text a, .contact-item-text span { font-size: 0.93rem; color: var(--text-light); text-decoration: none; font-weight: 400; }
+  .contact-item-text a:hover { color: var(--green); }
+  .contact-form { background: #fff; border-radius: 24px; padding: 2.5rem; box-shadow: var(--shadow); }
+  .contact-form h3 {
+    font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.35rem;
+    color: var(--navy); margin-bottom: 1.6rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label { font-family:"DM Sans",sans-serif; font-weight:600; font-size:0.78rem; color:var(--navy); letter-spacing:0.04em; text-transform:uppercase; }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid #dce8f0; border-radius: 12px;
+    padding: 0.78rem 1rem; font-size: 0.9rem; font-family: "DM Sans", sans-serif;
+    color: var(--navy); background: #f7fbff; outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--green); box-shadow: 0 0 0 3px rgba(61,199,61,0.1);
+  }
+  .form-group textarea { resize: vertical; min-height: 88px; }
+  .form-submit {
+    width: 100%; background: var(--green); color: #fff;
+    border: none; border-radius: 50px; padding: 0.95rem;
+    font-family: "DM Sans", sans-serif; font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; box-shadow: var(--shadow-green);
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .form-submit:hover { background: #2aaa2a; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 60px 6vw 28px;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 3rem;
+    margin-bottom: 2.5rem;
+  }
+  .footer-brand img { height: 50px; border-radius: 8px; margin-bottom: 1.1rem; filter: brightness(0) invert(1); }
+  .footer-brand p { font-size: 0.86rem; line-height: 1.8; color: rgba(255,255,255,0.5); max-width: 260px; }
+  .footer-col h4 {
+    font-family: "Playfair Display", serif; font-weight: 700; font-size: 0.95rem;
+    color: #fff; margin-bottom: 1.1rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { font-size: 0.86rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: #7de07d; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.09);
+    padding-top: 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .footer-bottom p { font-size: 0.79rem; }
+  .footer-heart { color: #ff7070; }
+
+  /* ── SCROLL FADE ── */
+  .fade-in { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero { flex-direction: column; text-align: center; }
+    .hero-stats { justify-content: center; }
+    .hero-btns { justify-content: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-visual { margin-top: 2rem; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 4vw; }
+    .nav-links { display: none; }
+    section { padding: 60px 5vw; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .smile-strip { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="data:image/jpeg;base64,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QpBoIPSlZMuVXRCt1KVJlQIiULFu1SSrQSUpElLBCm9LhQ2SKD0qPsaCC/FT+5ICa5/WC1sF2tEZ9KBg42DFLFZ7GCc6AAEBYP5G0gGyTVtAOCPb/wCMj//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888885Ta883838888888888888888888888eqxa3DhPmEz46d888888888888888s97sESR99jF6TfV406508888888888HsEoRlzqEY4HI9IUY5tX8888888888o8OmqTmPtiPX1355NPs18888888888s79r/ACx8dgn3h7y/QttX/PPPPPPPPPL6v7+wDtsh6f3NwLVp0NvPPPPPPPPPHUeqXN7/ACajwdLTjTIAzzzzzzzzzzzzxyzzzwzywzzVr2vst1fzzzzzzzzzzzzzzzzzzzzzx+N31/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wDGWuA81bLuZlNHItzTFAKoBmtikR1UC/q+dAZJLaTfj7eE5MMVmZkJTRNBQIgyadGvFMB3rx3A1FHcl4ua9qkBYlLkhCtY9Spk0uEiBQbGziYCjMpMJQnGTpvSxmx1qa0QM2daEhr6fYFIz0KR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" alt="Dr. Smiles Uganda">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-arc"></div>
+  <div class="hero-arc2"></div>
+  <div class="hero-dots"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Uganda's Trusted Dental Practice</span>
+    </div>
+
+    <h1>
+      Where Every<br>
+      Patient Feels<br>
+      <span class="accent">Truly Cared For</span>
+    </h1>
+
+    <p class="hero-sub">
+      At Dr. Smiles Uganda, exceptional dentistry begins with exceptional relationships. We take the time to listen, understand, and deliver care that is genuinely personal — every single visit.
+    </p>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Book Appointment
+      </a>
+      <a href="#services" class="btn-secondary">
+        Our Services
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Years of Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5,000+</span>
+        <span class="stat-label">Patients Treated</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5.0</span>
+        <span class="stat-label">Patient Rating</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="tooth-wrap">
+      <!-- Orbital ring -->
+      <div class="orbital"><div class="orbital-dot"></div></div>
+
+      <!-- Tooth SVG -->
+      <svg class="tooth-svg" viewBox="0 0 200 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Crown decoration -->
+        <path d="M76 22 L86 10 L100 18 L114 10 L124 22" stroke="#3DC73D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- Main tooth -->
+        <path d="M36 72 C25 50 30 26 54 22 C65 20 76 28 100 28 C124 28 135 20 146 22 C170 26 175 50 164 72 C156 87 153 103 149 124 C145 144 140 168 130 183 C124 194 117 198 108 195 C103 193 101 184 100 177 C99 184 97 193 92 195 C83 198 76 194 70 183 C60 168 55 144 51 124 C47 103 44 87 36 72Z" fill="url(#toothGrad)"/>
+        <!-- Shine overlay -->
+        <ellipse cx="77" cy="68" rx="11" ry="17" fill="rgba(255,255,255,0.18)" transform="rotate(-12 77 68)"/>
+        <!-- Smile lines on tooth face -->
+        <circle cx="88" cy="92" r="4" fill="white" opacity="0.85"/>
+        <circle cx="112" cy="92" r="4" fill="white" opacity="0.85"/>
+        <path d="M83 110 Q100 124 117 110" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.85"/>
+        <defs>
+          <linearGradient id="toothGrad" x1="36" y1="22" x2="175" y2="200" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#4DD94D"/>
+            <stop offset="100%" stop-color="#2aaa2a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Floating pills -->
+      <div class="hero-pill pill-tl">
+        <div class="pill-dot"></div>
+        Gentle &amp; Painless
+      </div>
+      <div class="hero-pill pill-br">
+        <div class="pill-dot"></div>
+        10+ Years of Trust
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="fade-in">
+    <div class="section-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Why Choose Us</span></div>
+    <h2>Dentistry Built on<br><em>Genuine Relationships</em></h2>
+    <p class="section-intro">We believe outstanding dental care starts with truly knowing our patients. Every treatment plan, every appointment, is shaped around you.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <h3>Patient-First, Always</h3>
+      <p>Your comfort, confidence and wellbeing guide every decision we make. We listen first, treat second — because every patient is unique.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <h3>10+ Years of Excellence</h3>
+      <p>Over a decade of trusted dental care for families and individuals across Uganda. Experience paired with a genuine passion for what we do.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h3>Exceptional Service</h3>
+      <p>From your first call to your final check-up, we go above and beyond — because remarkable care means remarkable service at every touchpoint.</p>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+      </div>
+      <h3>Modern Techniques</h3>
+      <p>We invest in the latest dental technology to deliver precise, effective, and comfortable treatment — with results that speak for themselves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-in">
+    <div class="section-eyebrow" style="justify-content:center"><span class="eyebrow-line"></span><span class="eyebrow-text">What We Offer</span><span class="eyebrow-line"></span></div>
+    <h2>A Full Range of<br><em>Dental Services</em></h2>
+    <p class="section-intro">Comprehensive, expert care under one roof — from your first check-up to a complete smile transformation.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-img service-img-1">
+        <div class="service-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M18 20C13 13 14 8 22 7C26 6.5 29 9 32 9C35 9 38 6.5 42 7C50 8 51 13 46 20C43 25 42 30 40 38C39 43 37 50 34 54C32.5 57 31 57 29.5 54C28 50 27 43 26 38C24 30 21 25 18 20Z" fill="#3DC73D" opacity="0.85"/><path d="M26 30 Q32 37 38 30" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="27" cy="24" r="2.5" fill="white" opacity="0.8"/><circle cx="37" cy="24" r="2.5" fill="white" opacity="0.8"/></svg>
+        </div>
+      </div>
+      <div class="service-body">
+        <h3>General Dentistry</h3>
+        <p>Routine check-ups, professional cleanings, fillings, and preventive care to maintain healthy teeth and gums for life.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img service-img-2">
+        <div class="service-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M18 20C13 13 14 8 22 7C26 6.5 29 9 32 9C35 9 38 6.5 42 7C50 8 51 13 46 20C43 25 42 30 40 38C39 43 37 50 34 54C32.5 57 31 57 29.5 54C28 50 27 43 26 38C24 30 21 25 18 20Z" fill="#4a90d9" opacity="0.8"/><path d="M22 20 L42 20" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M20 26 L44 26" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/><path d="M24 32 L40 32" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/></svg>
+        </div>
+      </div>
+      <div class="service-body">
+        <h3>Teeth Whitening</h3>
+        <p>Professional whitening treatments that safely deliver a brilliantly bright, radiant smile — tailored to your shade preference.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img service-img-3">
+        <div class="service-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><path d="M32 10 L38 18 L48 18 L40 26 L44 36 L32 30 L20 36 L24 26 L16 18 L26 18Z" fill="#e8872a" opacity="0.85"/><path d="M24 44 Q32 50 40 44" stroke="#e8872a" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7"/></svg>
+        </div>
+      </div>
+      <div class="service-body">
+        <h3>Crowns &amp; Bridges</h3>
+        <p>Restore damaged or missing teeth with high-quality, natural-looking crowns and bridges designed for lasting comfort.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img service-img-4">
+        <div class="service-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="20" y="16" width="24" height="32" rx="12" fill="#c45ab0" opacity="0.75"/><rect x="26" y="22" width="12" height="8" rx="4" fill="white" opacity="0.6"/><path d="M24 38 Q32 46 40 38" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </div>
+      </div>
+      <div class="service-body">
+        <h3>Cosmetic Dentistry</h3>
+        <p>Veneers, bonding, and complete smile makeovers — crafted to give you the confidence of a beautifully transformed smile.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img service-img-5">
+        <div class="service-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="28" r="12" fill="#b0a020" opacity="0.75"/><path d="M22 44 Q32 52 42 44" stroke="#b0a020" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.8"/><circle cx="28" cy="26" r="2" fill="white" opacity="0.8"/><circle cx="36" cy="26" r="2" fill="white" opacity="0.8"/></svg>
+        </div>
+      </div>
+      <div class="service-body">
+        <h3>Children's Dentistry</h3>
+        <p>Gentle, child-friendly dental care delivered with patience and warmth — setting little ones up for a lifetime of healthy smiles.</p>
+      </div>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-img service-img-6">
+        <div class="service-icon-wrap">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="22" r="10" fill="#20a0a0" opacity="0.75"/><rect x="28" y="30" width="8" height="18" rx="4" fill="#20a0a0" opacity="0.6"/><circle cx="32" cy="22" r="4" fill="white" opacity="0.6"/></svg>
+        </div>
+      </div>
+      <div class="service-body">
+        <h3>Dental Implants</h3>
+        <p>Permanent, natural-feeling tooth replacements that restore your complete smile and the quiet confidence that comes with it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="happy" id="reviews">
+  <div class="fade-in">
+    <div class="section-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text" style="color:#7de07d">Patient Stories</span></div>
+    <h2>Trusted by Patients<br><em>Across Uganda</em></h2>
+    <p class="section-intro">The highest compliment we receive is a patient who returns — and brings their family. Here is what our patients share.</p>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"I used to dread the dentist — Dr. Smiles completely changed that for me. The team takes real time to understand your concerns. I actually look forward to my appointments now."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">A</div>
+        <div>
+          <div class="reviewer-name">Aisha M.</div>
+          <div class="reviewer-loc">Kampala</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Exceptional service from the very first call. They explained everything clearly, ensured I was comfortable throughout, and the results were outstanding. My smile has never been better."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">D</div>
+        <div>
+          <div class="reviewer-name">David O.</div>
+          <div class="reviewer-loc">Entebbe</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="review-text">"Brought my children here and the staff were incredible — patient, thorough and genuinely kind. This is the kind of care that builds trust. We will not go anywhere else."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">G</div>
+        <div>
+          <div class="reviewer-name">Grace K.</div>
+          <div class="reviewer-loc">Mukono</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-visual fade-in">
+      <div class="about-ring">
+        <div class="about-ring-inner">
+          <!-- Large tooth icon -->
+          <svg width="110" height="130" viewBox="0 0 200 230" fill="none">
+            <path d="M76 22 L86 10 L100 18 L114 10 L124 22" stroke="#3DC73D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M36 72 C25 50 30 26 54 22 C65 20 76 28 100 28 C124 28 135 20 146 22 C170 26 175 50 164 72 C156 87 153 103 149 124 C145 144 140 168 130 183 C124 194 117 198 108 195 C103 193 101 184 100 177 C99 184 97 193 92 195 C83 198 76 194 70 183 C60 168 55 144 51 124 C47 103 44 87 36 72Z" fill="url(#aboutGrad)"/>
+            <ellipse cx="77" cy="68" rx="11" ry="17" fill="rgba(255,255,255,0.2)" transform="rotate(-12 77 68)"/>
+            <circle cx="88" cy="92" r="4" fill="white" opacity="0.8"/>
+            <circle cx="112" cy="92" r="4" fill="white" opacity="0.8"/>
+            <path d="M83 110 Q100 124 117 110" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+            <defs>
+              <linearGradient id="aboutGrad" x1="36" y1="22" x2="175" y2="200" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4DD94D"/>
+                <stop offset="100%" stop-color="#2aaa2a"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="about-badge-float">
+          <div class="num">10+</div>
+          <div class="lbl">Years of<br>Trusted Care</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text fade-in">
+      <div class="section-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">About Us</span></div>
+      <h2>A Practice Built on<br><em>People, Not Just Teeth</em></h2>
+      <p>At Dr. Smiles Uganda, we believe the foundation of great dentistry is a great relationship. Before we ever pick up a tool, we listen — to understand your concerns, your history, and your goals.</p>
+      <p>With over 10 years serving patients across Uganda, our experienced team has built its reputation not just on clinical excellence, but on the trust and loyalty of the families who keep coming back.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="about-feature-text">
+            <strong>Relationships You Can Count On</strong>
+            <span>We take time to know you — your history, your preferences, your anxieties — so every visit feels personal.</span>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="about-feature-text">
+            <strong>Exceptional Customer Service</strong>
+            <span>We set the bar high — from how we greet you to how we follow up. Your experience matters as much as your treatment.</span>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="about-feature-text">
+            <strong>Modern, Meticulous Care</strong>
+            <span>Up-to-date techniques and equipment, paired with the precision and care of a team that truly takes pride in their work.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="smile-strip">
+  <div class="smile-strip-left">
+    <h2>Ready to Experience<br><strong>Care That Puts You First?</strong></h2>
+    <p>Book your appointment today — our team is ready to welcome you.</p>
+  </div>
+  <a href="#contact" class="btn-white">
+    Book an Appointment
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <div class="section-eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Get In Touch</span></div>
+      <h2>We're Here<br><em>For You</em></h2>
+      <p>Our friendly team is always happy to answer your questions, walk you through treatment options, or simply help you book a convenient time.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.18 6.18l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Call Us</strong>
+            <a href="tel:+256775987226">0775 987 226</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Email Us</strong>
+            <a href="mailto:joyhnv10@gmail.com">joyhnv10@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Location</strong>
+            <span>Kampala, Uganda</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2aaa2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <strong>Working Hours</strong>
+            <span>Monday – Saturday: 8:00am – 6:00pm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form fade-in">
+      <h3>Book an Appointment</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="e.g. Sarah">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="e.g. Nakato">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="07XX XXX XXX">
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service</label>
+        <select>
+          <option value="">Select a service&#8230;</option>
+          <option>General Check-up &amp; Cleaning</option>
+          <option>Teeth Whitening</option>
+          <option>Crowns &amp; Bridges</option>
+          <option>Cosmetic Dentistry</option>
+          <option>Children's Dentistry</option>
+          <option>Dental Implants</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea placeholder="Tell us about your needs or preferred appointment time&#8230;"></textarea>
+      </div>
+      <button class="form-submit" onclick="handleSubmit(this)">Send Appointment Request</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="data:image/jpeg;base64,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QpBoIPSlZMuVXRCt1KVJlQIiULFu1SSrQSUpElLBCm9LhQ2SKD0qPsaCC/FT+5ICa5/WC1sF2tEZ9KBg42DFLFZ7GCc6AAEBYP5G0gGyTVtAOCPb/wCMj//aAAwDAQICAgMCAAAQ8888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888885Ta883838888888888888888888888eqxa3DhPmEz46d888888888888888s97sESR99jF6TfV406508888888888HsEoRlzqEY4HI9IUY5tX8888888888o8OmqTmPtiPX1355NPs18888888888s79r/ACx8dgn3h7y/QttX/PPPPPPPPPL6v7+wDtsh6f3NwLVp0NvPPPPPPPPPHUeqXN7/ACajwdLTjTIAzzzzzzzzzzzzxyzzzwzywzzVr2vst1fzzzzzzzzzzzzzzzzzzzzzx+N31/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/2gAIAQMCAT8Q/wDGWuA81bLuZlNHItzTFAKoBmtikR1UC/q+dAZJLaTfj7eE5MMVmZkJTRNBQIgyadGvFMB3rx3A1FHcl4ua9qkBYlLkhCtY9Spk0uEiBQbGziYCjMpMJQnGTpvSxmx1qa0QM2daEhr6fYFIz0KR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" alt="Dr. Smiles Uganda">
+      <p>Uganda's trusted dental practice — delivering expert, compassionate care built on lasting patient relationships.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Patient Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+256775987226">0775 987 226</a></li>
+        <li><a href="mailto:joyhnv10@gmail.com">joyhnv10@gmail.com</a></li>
+        <li><a href="#">Kampala, Uganda</a></li>
+        <li><a href="#">Mon–Sat: 8am – 6pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Dr. Smiles Uganda. All rights reserved. Made with <span class="footer-heart">&hearts;</span> for smiles across Uganda.</p>
+    <p style="font-size:0.77rem; color:rgba(255,255,255,0.35);">Professional Dental Care You Can Trust</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("visible"); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+  function handleSubmit(btn) {
+    btn.textContent = "Request Sent — We will be in touch shortly.";
+    btn.style.background = "#1A3A5C";
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = "Send Appointment Request";
+      btn.style.background = "";
+      btn.disabled = false;
+    }, 4000);
+  }
+</script>
+</body>
+</html>
